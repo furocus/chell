@@ -21,24 +21,26 @@
 #include <string.h>
 
 /* 見本：確保したintの場所を、呼び出し元のポインタへ返す。 */
-static int example_create_number(int **out_number)
+static int example_create_number(int **out_number)//ポインタを使って、呼び出し元のポインタ変数に新しく制作した整数のアドレスを渡す関数
 {
-    if (out_number == NULL) return 0;
-    *out_number = NULL;
-    int *created = malloc(sizeof *created);
-    if (created == NULL) return 0;
-    *created = 7;
-    *out_number = created;
+    if (out_number == NULL) return 0;//out_numberがNULLかどうかを確認し、NULLなら関数を終了する処理
+    *out_number = NULL;//呼び出し元のポインタ変数の中身をNULLに初期化する処理
+    int *created = malloc(sizeof *created);//mallocを使って整数1個分のメモリを確保
+    if (created == NULL) return 0;//メモリの確保に失敗した場合、malloc は NULL を返します。その場合は 0 を返して終了します。
+
+
+    *created = 7;//確保してメモリの場所に整数７を保存
+    *out_number = created;//確保したメモリのアドレスを、呼び出し元のポインタ変数へ渡します。
     return 1;
 }
 
 /* 補完する1関数 */
-int copy_launch_line(const char *source, char **out_owned)
+int copy_launch_line(const char *source, char **out_owned)//元の文字列を新しいメモリ領域にコピーして、そのアドレスを呼び出し元へ渡す関数
 {
-    if (out_owned == NULL) return 0;
+    if (out_owned == NULL) return 0;//呼び出し元のポインタ変数のアドレスが正しく渡されているか確認
     /* TODO 1: 出力先をNULLへ初期化する。 */
-    if (source == NULL) return 0;
-    size_t bytes = strlen(source) + 1;
+    if (source == NULL) return 0;//コピー元が NULL なら、文字列をコピーできないため終了
+    size_t bytes = strlen(source) + 1;//メモリ確保に必要なサイズを計算
     /* TODO 2: bytes分を確保してchar *copyへ受け取る宣言を補う。 */
     /* TODO 3: 確保失敗なら0を返す。本文と終端をコピーし、所有権を渡す。 */
     return 1;
@@ -47,14 +49,14 @@ int copy_launch_line(const char *source, char **out_owned)
 /* 実行の代わりに、変数の変化を紙やエディター上で追う場面。 */
 static void walkthrough(void)
 {
-    char source[] = "tool.exe --label sample";
-    char *saved = NULL;
-    int ok = copy_launch_line(source, &saved);
+    char source[] = "tool.exe --label sample";//文字列を保存する配列を作成
+    char *saved = NULL;//コピーした文字列のアドレスを受け取るポインタ
+    int ok = copy_launch_line(source, &saved);//sourceとsavedは同じ文字列の内容を持っていますが、メモリの場所は異なる
     source[0] = '#';
     /* 予想：成功時、savedの先頭まで'#'になるか。誰がいつfreeするか。 */
-    if (ok) free(saved);
-    int *number = NULL;
-    if (example_create_number(&number)) free(number);
+    if (ok) free(saved);//okが1の場合、コピーが成功
+    int *number = NULL;//整数を保存するメモリのアドレスを受け取るポインタ
+    if (example_create_number(&number)) free(number);//関数が成功すると、numberには整数7が保存されたメモリのアドレスが入ります。
     /* 空文字列と、mallocがNULLを返す場合も紙で追う。 */
 }
 

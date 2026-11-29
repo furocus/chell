@@ -1,0 +1,19 @@
+# 本体のシェル
+add_executable(chell
+    main.c
+    chell.c
+    pwd.c
+)
+
+target_link_libraries(chell PRIVATE chell32)
+
+# テスト専用プログラム
+add_executable(chell_test
+    chell_test.c
+)
+
+# PR確認記録プログラム
+add_executable(record
+    record.c)
+
+ //説明：CMainの登録
