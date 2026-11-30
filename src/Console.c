@@ -64,8 +64,8 @@ int console_read_line(
                 break;
             }
         }
-        if (chars_read == 0) {/*もし入力された文字がないなら*/
-            buffer[count] = L'\0';/*文字列の先頭にNULLを入れる*/
+        if (chars_read == 0) {     /*もし入力された文字がないなら*/
+            buffer[count] = L'\0'; /*文字列の先頭にNULLを入れる*/
             return LINE_ERROR;
         }
 
