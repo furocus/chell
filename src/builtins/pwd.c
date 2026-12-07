@@ -4,7 +4,7 @@
 
 int pwd(void)
 {
-	wchar_t path[MAX_PATH] = { 0 };
+    wchar_t path[MAX_PATH] = { 0 };
 
     if (GetCurrentDirectoryW(MAX_PATH, path) != 0) //現在のディレクトリ取得
     {

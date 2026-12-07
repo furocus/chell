@@ -3,6 +3,6 @@
 
 #include <wchar.h>
 
-int cd(const wchar_t* path);
+int cd(int argc, const wchar_t* argv[]);
 
 #endif
