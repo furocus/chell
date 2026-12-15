@@ -4,7 +4,7 @@
 #include <windows.h> /* Windows APIを使用する */
 
 /* 標準出力へ文字列を表示する関数 */
-int console_write(const wchar_t* message)
+int console_write(const wchar_t *message)
 {
     HANDLE output_handle; /* 標準出力を扱うためのハンドル */
     DWORD chars_written;  /* 実際に書き込まれた文字数 */
@@ -20,8 +20,7 @@ int console_write(const wchar_t* message)
     output_handle = GetStdHandle(STD_OUTPUT_HANDLE);
 
     /* ハンドルが取得できなかった場合は失敗として終了する */
-    if (output_handle == NULL ||
-        output_handle == INVALID_HANDLE_VALUE) {
+    if (output_handle == NULL || output_handle == INVALID_HANDLE_VALUE) {
         return 0;
     }
 
@@ -35,20 +34,19 @@ int console_write(const wchar_t* message)
         /* 今回の残りの文字数がDWORDの最大値を超えるか確認する */
         if (length - count > MAXDWORD) {
             write_length = MAXDWORD;
-        }
-        else {
+        } else {
             /* DWORD型に変換して今回の書き込み文字数を決める */
             write_length = (DWORD)(length - count);
         }
 
         /* WriteConsoleWでワイド文字列をコンソールに表示する */
         if (!WriteConsoleW(
-            output_handle,       /* 出力先のハンドル */
-            message + count,     /* まだ書き込んでいない文字列の位置 */
-            write_length,        /* 今回書き込む文字数 */
-            &chars_written,      /* 実際に書き込めた文字数を受け取る */
-            NULL)) {             /* 追加情報は使用しない */
-            return 0; /* 書き込みに失敗した場合は終了する */
+                output_handle,   /* 出力先のハンドル */
+                message + count, /* まだ書き込んでいない文字列の位置 */
+                write_length,    /* 今回書き込む文字数 */
+                &chars_written,  /* 実際に書き込めた文字数を受け取る */
+                NULL)) {         /* 追加情報は使用しない */
+            return 0;            /* 書き込みに失敗した場合は終了する */
         }
 
         /* 1文字も書き込めなかった場合は失敗として終了する */
@@ -64,7 +62,7 @@ int console_write(const wchar_t* message)
 }
 
 /* 標準エラーへ文字列を表示する関数 */
-int console_write_error(const wchar_t* message)
+int console_write_error(const wchar_t *message)
 {
     HANDLE error_handle; /* 標準エラーを扱うためのハンドル */
     DWORD chars_written; /* 実際に書き込まれた文字数 */
@@ -80,8 +78,7 @@ int console_write_error(const wchar_t* message)
     error_handle = GetStdHandle(STD_ERROR_HANDLE);
 
     /* ハンドルが取得できなかった場合は失敗として終了する */
-    if (error_handle == NULL ||
-        error_handle == INVALID_HANDLE_VALUE) {
+    if (error_handle == NULL || error_handle == INVALID_HANDLE_VALUE) {
         return 0;
     }
 
@@ -95,20 +92,19 @@ int console_write_error(const wchar_t* message)
         /* 今回の残りの文字数がDWORDの最大値を超えるか確認する */
         if (length - count > MAXDWORD) {
             write_length = MAXDWORD;
-        }
-        else {
+        } else {
             /* DWORD型に変換して今回の書き込み文字数を決める */
             write_length = (DWORD)(length - count);
         }
 
         /* WriteConsoleWでワイド文字列をコンソールに表示する */
         if (!WriteConsoleW(
-            error_handle,       /* 出力先のハンドル */
-            message + count,    /* まだ書き込んでいない文字列の位置 */
-            write_length,       /* 今回書き込む文字数 */
-            &chars_written,     /* 実際に書き込めた文字数を受け取る */
-            NULL)) {            /* 追加情報は使用しない */
-            return 0; /* 書き込みに失敗した場合は終了する */
+                error_handle,    /* 出力先のハンドル */
+                message + count, /* まだ書き込んでいない文字列の位置 */
+                write_length,    /* 今回書き込む文字数 */
+                &chars_written,  /* 実際に書き込めた文字数を受け取る */
+                NULL)) {         /* 追加情報は使用しない */
+            return 0;            /* 書き込みに失敗した場合は終了する */
         }
 
         /* 1文字も書き込めなかった場合は失敗として終了する */
@@ -137,8 +133,7 @@ int main(void)
     /* 戻り値が1なら成功 */
     if (result == 1) {
         console_write(L"標準出力：成功\n");
-    }
-    else {
+    } else {
         console_write(L"標準出力：失敗\n");
     }
 
@@ -151,8 +146,7 @@ int main(void)
     /* 戻り値が1なら成功 */
     if (result == 1) {
         console_write(L"標準エラー：成功\n");
-    }
-    else {
+    } else {
         console_write(L"標準エラー：失敗\n");
     }
 
@@ -165,8 +159,7 @@ int main(void)
     /* NULLの場合に0が返れば成功 */
     if (result == 0) {
         console_write(L"NULLチェック：成功\n");
-    }
-    else {
+    } else {
         console_write(L"NULLチェック：失敗\n");
     }
 
@@ -176,8 +169,7 @@ int main(void)
     /* NULLの場合に0が返れば成功 */
     if (result == 0) {
         console_write(L"エラー関数のNULLチェック：成功\n");
-    }
-    else {
+    } else {
         console_write(L"エラー関数のNULLチェック：失敗\n");
     }
 
