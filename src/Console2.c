@@ -1,124 +1,118 @@
-
 #include <stdio.h>
-#include <wchar.h>   /* ワイド文字列を扱う関数 */
-#include <windows.h> /* Windows APIを使用する */
-
+#include <wchar.h>
+#include <windows.h>
 /* 標準出力へ文字列を表示する関数 */
 int console_write(const wchar_t *message)
 {
-    HANDLE output_handle; /* 標準出力を扱うためのハンドル */
+    HANDLE output_handle; /* 標準出力のハンドル */
     DWORD chars_written;  /* 実際に書き込まれた文字数 */
-    size_t length;        /* 表示する文字列の長さ */
-    size_t count = 0;     /* 何文字目まで書き込んだかを数える */
+    size_t length;        /* 文字列全体の長さ */
+    size_t count = 0;     /* 書き込んだ文字数 */
 
-    /* 受け取った文字列がNULLか確認する */
+    /* 文字列がNULLの場合は失敗 */
     if (message == NULL) {
-        return 0; /* NULLの場合は失敗として終了する */
+        return 0;
     }
 
-    /* 標準出力（画面に表示する場所）のハンドルを取得する */
+    /* 標準出力のハンドルを取得 */
     output_handle = GetStdHandle(STD_OUTPUT_HANDLE);
 
-    /* ハンドルが取得できなかった場合は失敗として終了する */
+    /* ハンドルが正常に取得できたか確認 */
     if (output_handle == NULL || output_handle == INVALID_HANDLE_VALUE) {
         return 0;
     }
 
-    /* wcslenで文字列の長さを取得する */
+    /* 文字列の長さを取得 */
     length = wcslen(message);
 
     /* 文字列をすべて書き込むまで繰り返す */
     while (count < length) {
-        DWORD write_length; /* 今回書き込む文字数 */
+        DWORD write_length;
 
-        /* 今回の残りの文字数がDWORDの最大値を超えるか確認する */
+        /* DWORDで扱える最大文字数を超えないようにする */
         if (length - count > MAXDWORD) {
             write_length = MAXDWORD;
         } else {
-            /* DWORD型に変換して今回の書き込み文字数を決める */
             write_length = (DWORD)(length - count);
         }
 
-        /* WriteConsoleWでワイド文字列をコンソールに表示する */
+        /* ワイド文字列を標準出力へ書き込む */
         if (!WriteConsoleW(
-                output_handle,   /* 出力先のハンドル */
-                message + count, /* まだ書き込んでいない文字列の位置 */
-                write_length,    /* 今回書き込む文字数 */
-                &chars_written,  /* 実際に書き込めた文字数を受け取る */
-                NULL)) {         /* 追加情報は使用しない */
-            return 0;            /* 書き込みに失敗した場合は終了する */
+                output_handle,
+                message + count,
+                write_length,
+                &chars_written,
+                NULL)) {
+            return 0;
         }
 
-        /* 1文字も書き込めなかった場合は失敗として終了する */
+        /* 書き込みが進まなかった場合は失敗 */
         if (chars_written == 0) {
             return 0;
         }
 
-        /* 書き込めた文字数だけ位置を進める */
+        /* 書き込んだ文字数だけ位置を進める */
         count += chars_written;
     }
 
-    return 1; /* 最後まで書き込めたので成功を返す */
+    return 1;
 }
-
 /* 標準エラーへ文字列を表示する関数 */
 int console_write_error(const wchar_t *message)
 {
-    HANDLE error_handle; /* 標準エラーを扱うためのハンドル */
+    HANDLE error_handle; /* 標準エラーのハンドル */
     DWORD chars_written; /* 実際に書き込まれた文字数 */
-    size_t length;       /* 表示する文字列の長さ */
-    size_t count = 0;    /* 何文字目まで書き込んだかを数える */
+    size_t length;       /* 文字列全体の長さ */
+    size_t count = 0;    /* 書き込んだ文字数 */
 
-    /* 受け取った文字列がNULLか確認する */
+    /* 文字列がNULLの場合は失敗 */
     if (message == NULL) {
-        return 0; /* NULLの場合は失敗として終了する */
+        return 0;
     }
 
-    /* 標準エラー（エラーメッセージの出力先）のハンドルを取得する */
+    /* 標準エラーのハンドルを取得 */
     error_handle = GetStdHandle(STD_ERROR_HANDLE);
 
-    /* ハンドルが取得できなかった場合は失敗として終了する */
+    /* ハンドルが正常に取得できたか確認 */
     if (error_handle == NULL || error_handle == INVALID_HANDLE_VALUE) {
         return 0;
     }
 
-    /* wcslenで文字列の長さを取得する */
+    /* 文字列の長さを取得 */
     length = wcslen(message);
 
     /* 文字列をすべて書き込むまで繰り返す */
     while (count < length) {
-        DWORD write_length; /* 今回書き込む文字数 */
+        DWORD write_length;
 
-        /* 今回の残りの文字数がDWORDの最大値を超えるか確認する */
+        /* DWORDで扱える最大文字数を超えないようにする */
         if (length - count > MAXDWORD) {
             write_length = MAXDWORD;
         } else {
-            /* DWORD型に変換して今回の書き込み文字数を決める */
             write_length = (DWORD)(length - count);
         }
 
-        /* WriteConsoleWでワイド文字列をコンソールに表示する */
+        /* ワイド文字列を標準エラーへ書き込む */
         if (!WriteConsoleW(
-                error_handle,    /* 出力先のハンドル */
-                message + count, /* まだ書き込んでいない文字列の位置 */
-                write_length,    /* 今回書き込む文字数 */
-                &chars_written,  /* 実際に書き込めた文字数を受け取る */
-                NULL)) {         /* 追加情報は使用しない */
-            return 0;            /* 書き込みに失敗した場合は終了する */
+                error_handle,
+                message + count,
+                write_length,
+                &chars_written,
+                NULL)) {
+            return 0;
         }
 
-        /* 1文字も書き込めなかった場合は失敗として終了する */
+        /* 書き込みが進まなかった場合は失敗 */
         if (chars_written == 0) {
             return 0;
         }
 
-        /* 書き込めた文字数だけ位置を進める */
+        /* 書き込んだ文字数だけ位置を進める */
         count += chars_written;
     }
 
-    return 1; /* 最後まで書き込めたので成功を返す */
+    return 1;
 }
-
 /* 動作確認用のmain関数 */
 int main(void)
 {
